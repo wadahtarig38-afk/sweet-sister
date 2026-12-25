@@ -1,0 +1,39 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #140b16; }
+#stage { display: block; width: 100%; height: 100%; touch-action: none; }
+
+#controls {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  transition: opacity .8s;
+}
+#controls.idle { opacity: .18; }
+#controls button {
+  font: 500 13px/1 system-ui, sans-serif;
+  color: #fff0f5;
+  background: rgba(30, 14, 30, .5);
+  border: 1px solid rgba(255, 205, 222, .28);
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#controls button:hover, #controls button:focus-visible { background: rgba(190, 80, 120, .55); }
+@media (max-width: 480px) {
+  #controls button span { display: none; }
+  #controls button { padding: 11px 16px; }
+}
+
+#message {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  color: #ffe3ec;
+  font: 14px system-ui, sans-serif;
+}
